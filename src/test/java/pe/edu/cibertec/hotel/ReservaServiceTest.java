@@ -25,4 +25,9 @@ public class ReservaServiceTest {
         // Assert
         assertEquals("El registro ha sido exitoso", resultado);
     }
+
+    @Test
+    void CP02_habitacionInvalida() {
+
+    }
 }
