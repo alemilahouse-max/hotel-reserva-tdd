@@ -1,12 +1,13 @@
+
 package pe.edu.cibertec.hotel;
 
 import java.time.LocalDate;
 
 public class Reserva {
 
-    private String numeroHabitacion;
-    private String nombreCliente;
-    private LocalDate fechaReserva;
+    private final String numeroHabitacion;
+    private final String nombreCliente;
+    private final LocalDate fechaReserva;
 
     public Reserva(String numeroHabitacion,
                    String nombreCliente,
