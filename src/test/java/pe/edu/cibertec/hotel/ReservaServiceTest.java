@@ -29,5 +29,17 @@ public class ReservaServiceTest {
     @Test
     void CP02_habitacionInvalida() {
 
+        // Arrange
+        Reserva reserva = new Reserva(
+                "401",
+                "Camila",
+                LocalDate.now().plusDays(1)
+        );
+
+        // Act
+        String resultado = servicio.registrarReserva(reserva);
+
+        // Assert
+        assertEquals("Ingrese una habitación valida", resultado);
     }
 }
