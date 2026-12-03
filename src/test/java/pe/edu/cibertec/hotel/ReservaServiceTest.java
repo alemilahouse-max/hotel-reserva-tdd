@@ -7,17 +7,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ReservaServiceTest {
 
-    private final ReservaService servicio =
-            new ReservaService();
+    private final ReservaService servicio = new ReservaService();
 
     @Test
     void CP01_registroExitoso() {
 
-        // Arrange: preparar una reserva válida
+        // Arrange
+        Reserva reserva = new Reserva(
+                "101",
+                "Camila",
+                LocalDate.now().plusDays(1)
+        );
 
-        // Act: invocar registrarReserva
+        // Act
+        String resultado = servicio.registrarReserva(reserva);
 
-        // Assert: comprobar el mensaje esperado
-
+        // Assert
+        assertEquals("El registro ha sido exitoso", resultado);
     }
 }
