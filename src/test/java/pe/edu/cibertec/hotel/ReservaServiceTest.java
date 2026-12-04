@@ -63,4 +63,21 @@ public class ReservaServiceTest {
                 resultado
         );
     }
+
+    @Test
+    void CP04_fechaInvalida() {
+
+        // Arrange
+        Reserva reserva = new Reserva(
+                "101",
+                "Camila",
+                LocalDate.now()
+        );
+
+        // Act
+        String resultado = servicio.registrarReserva(reserva);
+
+        // Assert
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
 }
