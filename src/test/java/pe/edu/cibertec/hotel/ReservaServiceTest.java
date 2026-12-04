@@ -1,3 +1,4 @@
+
 package pe.edu.cibertec.hotel;
 
 import org.junit.jupiter.api.Test;
@@ -41,5 +42,25 @@ public class ReservaServiceTest {
 
         // Assert
         assertEquals("Ingrese una habitación valida", resultado);
+    }
+
+    @Test
+    void CP03_nombreInvalido() {
+
+        // Arrange
+        Reserva reserva = new Reserva(
+                "101",
+                "Ana",
+                LocalDate.now().plusDays(1)
+        );
+
+        // Act
+        String resultado = servicio.registrarReserva(reserva);
+
+        // Assert
+        assertEquals(
+                "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                resultado
+        );
     }
 }
