@@ -80,4 +80,21 @@ public class ReservaServiceTest {
         // Assert
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
+
+    @Test
+    void CP05_camposVacios() {
+
+        // Arrange
+        Reserva reserva = new Reserva(
+                "",
+                "Camila",
+                LocalDate.now().plusDays(1)
+        );
+
+        // Act
+        String resultado = servicio.registrarReserva(reserva);
+
+        // Assert
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
 }
