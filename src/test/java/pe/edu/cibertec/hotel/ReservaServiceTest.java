@@ -4,6 +4,8 @@ package pe.edu.cibertec.hotel;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ReservaServiceTest {
@@ -14,11 +16,11 @@ public class ReservaServiceTest {
     void CP01_registroExitoso() {
 
         // Arrange
-        Reserva reserva = new Reserva(
-                "101",
-                "Camila",
-                LocalDate.now().plusDays(1)
-        );
+        Reserva reserva = mock(Reserva.class);
+
+        when(reserva.getNumeroHabitacion()).thenReturn("101");
+        when(reserva.getNombreCliente()).thenReturn("Camila");
+        when(reserva.getFechaReserva()).thenReturn(LocalDate.now().plusDays(1));
 
         // Act
         String resultado = servicio.registrarReserva(reserva);
