@@ -10,6 +10,17 @@ public class ReservaService {
 
     public String registrarReserva(Reserva reserva) {
 
+        // Validar campos obligatorios
+        if (reserva == null ||
+                reserva.getNumeroHabitacion() == null ||
+                reserva.getNumeroHabitacion().isBlank() ||
+                reserva.getNombreCliente() == null ||
+                reserva.getNombreCliente().isBlank() ||
+                reserva.getFechaReserva() == null) {
+
+            return "Debe ingresar los datos requeridos";
+        }
+
         // Validar número de habitación
         if (!reserva.getNumeroHabitacion().matches(PATRON_HABITACION)) {
             return "Ingrese una habitación valida";
