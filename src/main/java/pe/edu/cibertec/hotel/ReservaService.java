@@ -1,6 +1,8 @@
 
 package pe.edu.cibertec.hotel;
 
+import java.time.LocalDate;
+
 public class ReservaService {
 
     private static final String PATRON_HABITACION = "[123][0-9]{2}";
@@ -16,6 +18,11 @@ public class ReservaService {
         // Validar nombre del cliente
         if (!reserva.getNombreCliente().matches(PATRON_NOMBRE)) {
             return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
+        // Validar fecha de reserva
+        if (!reserva.getFechaReserva().isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
         }
 
         return "El registro ha sido exitoso";
